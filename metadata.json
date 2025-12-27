@@ -1,0 +1,5 @@
+{
+  "name": "ZenJournal AI",
+  "description": "A polished daily journaling application featuring secure local authentication, CRUD capabilities, and AI-powered mood analysis and reflections using Gemini.",
+  "requestFramePermissions": []
+}
