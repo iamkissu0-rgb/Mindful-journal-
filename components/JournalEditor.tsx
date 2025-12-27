@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
-import { JournalEntry, User } from '../types';
-import { geminiService } from '../services/geminiService';
+import { JournalEntry, User } from '../types.ts';
+import { geminiService } from '../services/geminiService.ts';
 
 interface JournalEditorProps {
   user: User;
@@ -48,15 +48,19 @@ const JournalEditor: React.FC<JournalEditorProps> = ({ user, entry, onSave, onCa
   const runAiAnalysis = async () => {
     if (!content.trim()) return;
     setIsAnalyzing(true);
-    const result = await geminiService.analyzeEntry(content);
-    setAiInsight(result.reflection);
-    setSelectedMood(result.mood);
-    setIsAnalyzing(false);
+    try {
+      const result = await geminiService.analyzeEntry(content);
+      setAiInsight(result.reflection);
+      setSelectedMood(result.mood);
+    } catch (e) {
+      console.error("Analysis failed", e);
+    } finally {
+      setIsAnalyzing(false);
+    }
   };
 
   return (
     <div className="max-w-3xl mx-auto bg-white min-h-[80vh] animate-in fade-in duration-700">
-      {/* Top Navigation / Controls */}
       <div className="flex items-center justify-between py-6 mb-8 border-b border-slate-50">
         <div className="flex items-center gap-6">
           <button 
@@ -82,7 +86,6 @@ const JournalEditor: React.FC<JournalEditorProps> = ({ user, entry, onSave, onCa
       </div>
 
       <div className="space-y-10">
-        {/* Minimal Mood Selector */}
         <div className="flex flex-wrap gap-3 items-center">
           <span className="text-[10px] uppercase tracking-widest text-slate-300 font-bold mr-2">Feeling</span>
           {MOODS.map((mood) => (
@@ -101,7 +104,6 @@ const JournalEditor: React.FC<JournalEditorProps> = ({ user, entry, onSave, onCa
           ))}
         </div>
 
-        {/* Writing Canvas */}
         <div className="space-y-6">
           <input 
             type="text" 
@@ -119,7 +121,6 @@ const JournalEditor: React.FC<JournalEditorProps> = ({ user, entry, onSave, onCa
           />
         </div>
 
-        {/* Floating AI Insight Card - Clean & Minimal */}
         <div className="mt-12 py-12 border-t border-slate-50 group">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">

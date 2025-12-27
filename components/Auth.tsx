@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
-import { AuthMode, User } from '../types';
-import { supabase } from '../services/supabase';
+import { AuthMode, User } from '../types.ts';
+import { supabase } from '../services/supabase.ts';
 
 interface AuthProps {
   onAuthSuccess: (user: User) => void;

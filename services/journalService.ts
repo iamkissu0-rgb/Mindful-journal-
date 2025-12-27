@@ -1,6 +1,6 @@
 
-import { supabase } from './supabase';
-import { JournalEntry } from '../types';
+import { supabase } from './supabase.ts';
+import { JournalEntry } from '../types.ts';
 
 export const journalService = {
   getEntries: async (userId: string): Promise<JournalEntry[]> => {
